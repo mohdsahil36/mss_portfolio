@@ -1,8 +1,13 @@
 "use client";
 import * as React from "react";
-import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
-import { Button } from "@/components/ui/button";
+import { Moon, Sun } from "lucide-react";
+import { AnimatedThemeToggler } from "@/components/ui/animated-theme-toggler";
+import { cn } from "@/lib/utils";
+
+// Icon morph uses only transform + opacity so it stays on the compositor (no path/d morphing, no layout).
+const iconBase =
+  "absolute inset-0 m-auto size-4 transform-gpu will-change-transform transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
 
 export function ModeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
@@ -12,33 +17,31 @@ export function ModeToggle() {
     setMounted(true);
   }, []);
 
-  const toggleTheme = () => {
-    if (resolvedTheme === "light") {
-      setTheme("dark");
-    } else {
-      setTheme("light");
-    }
-  };
-
-  if (!mounted) {
-    return (
-      <Button variant="outline" size="icon">
-        <Sun className="h-[1.2rem] w-[1.2rem]" />
-        <span className="sr-only">Toggle theme</span>
-      </Button>
-    );
-  }
+  const isDark = mounted && resolvedTheme === "dark";
 
   return (
-    <Button
-      variant="outline"
-      size="icon"
-      onClick={toggleTheme}
-      aria-pressed={resolvedTheme === "dark"}
+    <AnimatedThemeToggler
+      theme={isDark ? "dark" : "light"}
+      onThemeChange={(next) => setTheme(next)}
+      duration={600}
+      variant="circle"
+      aria-label="Toggle theme"
+      className="btn btn--icon relative cursor-pointer overflow-hidden"
     >
-      <Sun className="h-[1.2rem] w-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
-      <Moon className="absolute h-[1.2rem] w-[1.2rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
-      <span className="sr-only">Toggle theme</span>
-    </Button>
+      <Sun
+        aria-hidden="true"
+        className={cn(
+          iconBase,
+          "rotate-0 scale-100 opacity-100 dark:-rotate-90 dark:scale-0 dark:opacity-0",
+        )}
+      />
+      <Moon
+        aria-hidden="true"
+        className={cn(
+          iconBase,
+          "rotate-90 scale-0 opacity-0 dark:rotate-0 dark:scale-100 dark:opacity-100",
+        )}
+      />
+    </AnimatedThemeToggler>
   );
 }

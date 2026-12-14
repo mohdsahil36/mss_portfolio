@@ -11,7 +11,7 @@ export function CinematicPreloader() {
   const { setDone } = useLoading();
 
   useEffect(() => {
-    const timer = setTimeout(() => setVisible(false), 2300);
+    const timer = setTimeout(() => setVisible(false), 1100);
     return () => clearTimeout(timer);
   }, []);
 
@@ -51,7 +51,7 @@ export function CinematicPreloader() {
                   y: [-20, 0, 20],
                 }}
                 transition={{
-                  duration: 1.8,
+                  duration: 0.85,
                   ease: "easeInOut",
                   repeat: Infinity,
                   repeatDelay: 0.15,
@@ -79,9 +79,9 @@ export function CinematicPreloader() {
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
                 transition={{
-                  duration: 1.75,
+                  duration: 0.8,
                   ease: [0.76, 0, 0.24, 1],
-                  delay: 0.2,
+                  delay: 0.1,
                 }}
               />
             </div>
@@ -90,7 +90,7 @@ export function CinematicPreloader() {
               className="text-xl font-semibold tracking-tight"
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3, duration: 0.35 }}
+              transition={{ delay: 0.15, duration: 0.25 }}
             >
               Mohd Sahil Siddiqui
             </motion.span>
@@ -99,7 +99,7 @@ export function CinematicPreloader() {
               className="mt-2 text-center text-xs leading-5 text-muted-foreground"
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.42, duration: 0.3 }}
+              transition={{ delay: 0.22, duration: 0.25 }}
             >
               Frontend Developer building polished, responsive interfaces.
             </motion.span>
@@ -108,7 +108,7 @@ export function CinematicPreloader() {
               className="mt-4 text-center text-[11px] text-muted-foreground"
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.56, duration: 0.3 }}
+              transition={{ delay: 0.3, duration: 0.25 }}
             >
               Welcome in, take a quick look around.
             </motion.div>

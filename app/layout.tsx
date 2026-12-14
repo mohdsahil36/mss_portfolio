@@ -4,6 +4,8 @@ import {
   Roboto_Mono,
   Playfair_Display,
   Hanken_Grotesk,
+  Host_Grotesk,
+  Atkinson_Hyperlegible_Mono,
 } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "./components/theme-provider";
@@ -18,10 +20,25 @@ import { ScrollProgress } from "./components/scroll-progress";
 import { SectionDock } from "./components/section-dock";
 import { CardHoverBridge } from "./components/card-hover-bridge";
 import { SmoothAnchorScroll } from "./components/smooth-anchor-scroll";
+import { SketchDefs } from "@/components/sketch/sketch-defs";
 
 const hankenGrotesk = Hanken_Grotesk({
   variable: "--font-hanken-grotesk",
   subsets: ["latin"],
+});
+
+const hostGrotesk = Host_Grotesk({
+  variable: "--font-host",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+});
+
+const atkinsonMono = Atkinson_Hyperlegible_Mono({
+  variable: "--font-atkinson-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
@@ -58,30 +75,31 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${hankenGrotesk.variable} ${geistMono.variable} ${robotoMono.variable} ${playfairDisplay.variable} antialiased min-h-screen bg-background text-foreground`}
+        className={`${hankenGrotesk.variable} ${geistMono.variable} ${robotoMono.variable} ${playfairDisplay.variable} ${hostGrotesk.variable} ${atkinsonMono.variable} antialiased min-h-screen page-paper text-foreground`}
       >
         <ThemeProvider
-          attribute="class"
+          attribute={["class", "data-theme"]}
           defaultTheme="dark"
           enableSystem={false}
           disableTransitionOnChange
         >
           <LoadingProvider>
+            <SketchDefs />
             <CinematicPreloader />
 
             <LoadingGate>
               <ScrollProgress />
               <CardHoverBridge />
               <SmoothAnchorScroll />
-              <header className="sticky top-0 z-[70] isolate h-16 w-full border-b border-zinc-200 bg-[hsl(var(--background))] dark:border-zinc-800">
-                <div className="mx-auto h-full w-full px-3 md:w-[78%] md:px-0 lg:w-[64%] xl:w-[40%]">
+              <header className="site-header sticky top-0 z-[70] isolate h-16 w-full">
+                <div className="mx-auto h-full w-full px-3 pt-2 md:w-[78%] md:px-0 lg:w-[64%] xl:w-[40%]">
                   <Navbar />
                 </div>
               </header>
               <SectionDock />
 
               <PageTransition>
-                <main className="relative max-w-full overflow-x-hidden px-4 md:px-0">
+                <main className="relative max-w-full overflow-x-clip px-4 md:px-0">
                   <div className="relative mx-auto w-full md:w-[78%] lg:w-[64%] xl:w-[40%]">
                     <div className="mt-5 p-0">{children}</div>
 
