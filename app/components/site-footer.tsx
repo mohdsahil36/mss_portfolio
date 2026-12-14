@@ -1,75 +1,88 @@
 "use client";
 
-import { FiArrowUp, FiMail } from "react-icons/fi";
-import { heroSocials, emailData } from "@/app/data/hero";
+import Image from "next/image";
+import { FiArrowUp, FiArrowUpRight } from "react-icons/fi";
+import { emailData, heroSocials } from "@/app/data/hero";
+import footerSketch from "@/public/assets/footer-sketch.jpg";
+import { scrollToY } from "./smooth-anchor-scroll";
 import { ViewCount } from "./ViewCount";
 
+const navigate = [
+  { label: "Work", href: "/#work" },
+  { label: "Impact", href: "/#impact" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Skills", href: "/#skills" },
+  { label: "Contact", href: "/#contact" },
+];
+
+const elsewhere = [{ label: "Email", href: emailData.href }, ...heroSocials.map((s) => ({ label: s.label, href: s.href }))];
+
+/*
+ * Footer: link columns in the Linear / Vercel manner (ink heading, muted links),
+ * then a hairline legal row, then the pencil sketch as the page's last element.
+ */
 export function SiteFooter() {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  const footerLinks = [
-    ...heroSocials,
-    {
-      label: "Email",
-      href: emailData.href,
-      icon: FiMail,
-    },
-  ];
-
   return (
-    <footer className="relative py-12 pb-16 text-[#151719] dark:text-white">
-      <span className="absolute left-1/2 top-0 h-px w-screen -translate-x-1/2 bg-[#ededed] dark:bg-zinc-800" />
-      <div className="flex flex-col gap-8">
-        <div className="flex flex-col items-center gap-5 text-center">
-          <p className="text-[1rem] font-semibold uppercase leading-none">
-            sahilworks.in
-          </p>
-
-          <div className="flex items-center gap-2">
-            {footerLinks.map((item) => {
-              const Icon = item.icon;
-
-              return (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  target={
-                    item.href.startsWith("mailto:") ? undefined : "_blank"
-                  }
-                  rel={
-                    item.href.startsWith("mailto:")
-                      ? undefined
-                      : "noopener noreferrer"
-                  }
-                  aria-label={item.label}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#ededed] bg-white text-[#8a8d95] transition-colors duration-200 hover:border-[#d8d8d8] hover:bg-[#f8f8f8] hover:text-[#151719] dark:border-zinc-800 dark:bg-black dark:text-zinc-500 dark:hover:text-white"
-                >
-                  <Icon className="h-4 w-4" />
-                </a>
-              );
-            })}
-          </div>
-
-          <p className="font-mono text-[0.7rem] font-semibold uppercase text-[#8a8d95]">
-            © 2026 Mohd Sahil Siddiqui · Quest log built with precision.
-          </p>
-        </div>
-
-        <div className="flex flex-col items-center justify-between gap-4 text-[#8a8d95] sm:flex-row">
-          <ViewCount />
-
-          <button
-            type="button"
-            onClick={scrollToTop}
-            className="inline-flex h-9 items-center justify-center gap-2 rounded-xl border border-[#ededed] bg-white px-3.5 text-[0.74rem] font-semibold text-[#8a8d95] transition-colors duration-200 hover:border-[#d8d8d8] hover:bg-[#f8f8f8] hover:text-[#151719] dark:border-zinc-800 dark:bg-black dark:text-zinc-500 dark:hover:text-white"
-          >
-            Return to spawn
-            <FiArrowUp className="h-3.5 w-3.5" />
+    <footer className="site-footer">
+      <div className="footer-inner">
+        <div className="footer-top">
+          <p className="footer-head">Let&apos;s build something together.</p>
+          <button type="button" onClick={() => scrollToY(0)} className="btn">
+            Back to top
+            <FiArrowUp aria-hidden="true" />
           </button>
         </div>
+
+        <div className="footer-cols">
+          <nav aria-label="Footer">
+            <p className="footer-col-head">Navigate</p>
+            <ul>
+              {navigate.map((l) => (
+                <li key={l.label}>
+                  <a href={l.href} className="f-link">
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Elsewhere">
+            <p className="footer-col-head">Elsewhere</p>
+            <ul>
+              {elsewhere.map((l) => {
+                const external = !l.href.startsWith("mailto:");
+                return (
+                  <li key={l.label}>
+                    <a
+                      href={l.href}
+                      target={external ? "_blank" : undefined}
+                      rel={external ? "noopener noreferrer" : undefined}
+                      className="f-link"
+                    >
+                      {l.label}
+                      {external ? <FiArrowUpRight aria-hidden="true" /> : null}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        </div>
+
+        <div className="footer-legal-row">
+          <p>© 2026 Mohd Sahil Siddiqui</p>
+          <ViewCount />
+        </div>
       </div>
+
+      <Image
+        src={footerSketch}
+        alt="Pencil sketch of a developer sitting on a hill above Bangalore, a laptop and books beside them"
+        sizes="100vw"
+        className="footer-sketch"
+        decoding="async"
+      />
     </footer>
   );
 }

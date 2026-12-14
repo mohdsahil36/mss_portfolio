@@ -39,25 +39,25 @@ export const dockItems = [
 ];
 
 export const sectionDockItems = [
-  { label: "Player profile", href: "#home" },
-  { label: "Career quest", href: "#work" },
-  { label: "Impact log", href: "#impact" },
-  { label: "Side quests", href: "#projects" },
-  { label: "Skill tree", href: "#skills" },
-  { label: "Class perks", href: "#specialization" },
-  { label: "Origin story", href: "#education" },
-  { label: "Player stats", href: "#beyond-code" },
-  { label: "Party up", href: "#contact" },
+  { label: "Profile", href: "#home" },
+  { label: "Experience", href: "#work" },
+  { label: "Impact", href: "#impact" },
+  { label: "Projects", href: "#projects" },
+  { label: "Skills", href: "#skills" },
+  { label: "Specialization", href: "#specialization" },
+  { label: "Education", href: "#education" },
+  { label: "Beyond code", href: "#beyond-code" },
+  { label: "Contact", href: "#contact" },
 ];
 
 export const workExperienceDockItems = [
-  { label: "Mission briefing", href: "#work-overview" },
-  { label: "Current campaign", href: "#simplify3x" },
-  { label: "Origin mission", href: "#merkle" },
+  { label: "Overview", href: "#work-overview" },
+  { label: "Simplify3X", href: "#simplify3x" },
+  { label: "Merkle", href: "#merkle" },
 ];
 
 export const impactLogDockItems = [
-  { label: "Impact briefing", href: "#impact-overview" },
-  { label: "Impact unlocked", href: "#impact-signals" },
-  { label: "Proof notes", href: "#impact-proof" },
+  { label: "Overview", href: "#impact-overview" },
+  { label: "Signals", href: "#impact-signals" },
+  { label: "Proof", href: "#impact-proof" },
 ];

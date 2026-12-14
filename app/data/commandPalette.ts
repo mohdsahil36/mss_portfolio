@@ -21,15 +21,15 @@ export type CommandPaletteItem = {
 };
 
 const homeCommandDescriptions: Record<string, string> = {
-  "Player profile": "Intro, role, availability, and quick actions",
-  "Career quest": "Work timeline and current role snapshot",
-  "Impact log": "Production outcomes and measurable wins",
-  "Side quests": "Active side projects and builds in progress",
-  "Skill tree": "Frontend, backend, tools, and learning stack",
-  "Class perks": "Specializations and working strengths",
-  "Origin story": "Academic background and foundation",
-  "Player stats": "Coding profiles, interests, and activity",
-  "Party up": "Contact options and collaboration details",
+  "Profile": "Intro, role, availability, and quick actions",
+  "Experience": "Work timeline and current role snapshot",
+  "Impact": "Production outcomes and measurable wins",
+  "Projects": "Active side projects and builds in progress",
+  "Skills": "Frontend, backend, tools, and learning stack",
+  "Specialization": "Specializations and working strengths",
+  "Education": "Academic background and foundation",
+  "Beyond code": "Coding profiles, interests, and activity",
+  "Contact": "Contact options and collaboration details",
 };
 
 const compact = (items: Array<string | number | undefined | null>) =>
@@ -146,7 +146,7 @@ const contactKeywords = compact([
 ]);
 
 const homeCommandKeywords: Record<string, string[]> = {
-  "Player profile": [
+  "Profile": [
     "Mohd Sahil Siddiqui",
     "Software Engineer Frontend",
     "Bengaluru",
@@ -156,14 +156,14 @@ const homeCommandKeywords: Record<string, string[]> = {
     "github",
     "linkedin",
   ],
-  "Career quest": workKeywords,
-  "Impact log": impactKeywords,
-  "Side quests": projectKeywords,
-  "Skill tree": skillKeywords,
-  "Class perks": specializationKeywords,
-  "Origin story": educationKeywords,
-  "Player stats": beyondCodeKeywords,
-  "Party up": contactKeywords,
+  "Experience": workKeywords,
+  "Impact": impactKeywords,
+  "Projects": projectKeywords,
+  "Skills": skillKeywords,
+  "Specialization": specializationKeywords,
+  "Education": educationKeywords,
+  "Beyond code": beyondCodeKeywords,
+  "Contact": contactKeywords,
 };
 
 export const commandPaletteItems: CommandPaletteItem[] = [

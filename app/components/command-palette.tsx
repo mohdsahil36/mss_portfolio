@@ -1,4 +1,5 @@
 "use client";
+import { scrollToElement } from "./smooth-anchor-scroll";
 
 import { AnimatePresence, easeOut, motion } from "framer-motion";
 import { usePathname, useRouter } from "next/navigation";
@@ -21,7 +22,7 @@ function scrollToHash(hash: string) {
     return;
   }
 
-  target.scrollIntoView({ behavior: "smooth", block: "start" });
+  scrollToElement(target);
 }
 
 export function CommandPalette() {
@@ -109,11 +110,11 @@ export function CommandPalette() {
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="hidden min-h-9 items-center gap-2 rounded-lg border border-zinc-200 bg-white px-3 text-[0.72rem] font-semibold text-zinc-700 transition-[background-color,border-color,color] duration-200 hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-950 dark:border-zinc-800 dark:bg-background dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-950 dark:hover:text-white sm:inline-flex"
+        className="btn btn--search hidden sm:inline-flex"
       >
         <FiSearch className="h-3.5 w-3.5" />
         Search
-        <span className="ml-1 inline-flex items-center gap-1 rounded-md border border-zinc-200 px-1.5 py-0.5 font-mono text-[0.58rem] text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
+        <span className="kbd">
           <FiCommand className="h-2.5 w-2.5" />K
         </span>
       </button>
@@ -122,7 +123,7 @@ export function CommandPalette() {
         type="button"
         aria-label="Open search"
         onClick={() => setIsOpen(true)}
-        className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 transition-[background-color,border-color,color] duration-200 hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-950 dark:border-zinc-800 dark:bg-background dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-950 dark:hover:text-white sm:hidden"
+        className="btn btn--icon sm:hidden"
       >
         <FiSearch className="h-4 w-4" />
       </button>
