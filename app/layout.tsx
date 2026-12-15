@@ -5,6 +5,7 @@ import {
   Playfair_Display,
   Hanken_Grotesk,
   Host_Grotesk,
+  Mrs_Saint_Delafield,
   Atkinson_Hyperlegible_Mono,
 } from "next/font/google";
 import "./globals.css";
@@ -25,6 +26,13 @@ import { SketchDefs } from "@/components/sketch/sketch-defs";
 const hankenGrotesk = Hanken_Grotesk({
   variable: "--font-hanken-grotesk",
   subsets: ["latin"],
+});
+
+const signatureScript = Mrs_Saint_Delafield({
+  variable: "--font-signature",
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
 });
 
 const hostGrotesk = Host_Grotesk({
@@ -75,7 +83,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${hankenGrotesk.variable} ${geistMono.variable} ${robotoMono.variable} ${playfairDisplay.variable} ${hostGrotesk.variable} ${atkinsonMono.variable} antialiased min-h-screen page-paper text-foreground`}
+        className={`${hankenGrotesk.variable} ${geistMono.variable} ${robotoMono.variable} ${playfairDisplay.variable} ${hostGrotesk.variable} ${signatureScript.variable} ${atkinsonMono.variable} antialiased min-h-screen page-paper text-foreground`}
       >
         <ThemeProvider
           attribute={["class", "data-theme"]}
@@ -92,7 +100,7 @@ export default function RootLayout({
               <CardHoverBridge />
               <SmoothAnchorScroll />
               <header className="site-header sticky top-0 z-[70] isolate h-16 w-full">
-                <div className="mx-auto h-full w-full px-3 pt-2 md:w-[78%] md:px-0 lg:w-[64%] xl:w-[40%]">
+                <div className="mx-auto h-full w-full px-3 pt-2 md:w-[78%] md:px-0 lg:w-[64%] xl:w-[65%]">
                   <Navbar />
                 </div>
               </header>
@@ -100,7 +108,7 @@ export default function RootLayout({
 
               <PageTransition>
                 <main className="relative max-w-full overflow-x-clip px-4 md:px-0">
-                  <div className="relative mx-auto w-full md:w-[78%] lg:w-[64%] xl:w-[40%]">
+                  <div className="relative mx-auto w-full md:w-[78%] lg:w-[64%] xl:w-[65%]">
                     <div className="mt-5 p-0">{children}</div>
 
                     <RouteQuote />

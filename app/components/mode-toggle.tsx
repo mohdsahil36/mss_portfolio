@@ -26,7 +26,7 @@ export function ModeToggle() {
       duration={600}
       variant="circle"
       aria-label="Toggle theme"
-      className="btn btn--icon relative cursor-pointer overflow-hidden"
+      className="btn btn--ghost btn--icon btn--sm btn--pill relative cursor-pointer overflow-hidden"
     >
       <Sun
         aria-hidden="true"

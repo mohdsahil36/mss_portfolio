@@ -31,8 +31,9 @@ function Monogram() {
 }
 
 /*
- * Navbar: sits flat on the page at the top, then condenses into a floating
- * hairline pill once you scroll (Raycast's inset bar, Linear's single filled action).
+ * Navbar: one surface. It sits flat on the page at the top, then condenses into a single
+ * hairline pill once you scroll. Inside it there are no boxes: search and theme are ghost
+ * controls that share one height, radius and hover, and Resume is the only filled action.
  */
 export default function Navbar() {
   const pathname = usePathname();
@@ -81,7 +82,7 @@ export default function Navbar() {
       <div className="nav-actions">
         <CommandPalette />
         <ModeToggle />
-        <a href={resumeData.href} target="_blank" rel="noreferrer" className="btn btn--primary hidden sm:inline-flex">
+        <a href={resumeData.href} target="_blank" rel="noreferrer" className="btn btn--primary btn--sm btn--pill hidden sm:inline-flex">
           Resume
           <FiArrowUpRight aria-hidden="true" />
         </a>

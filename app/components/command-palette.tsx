@@ -110,7 +110,7 @@ export function CommandPalette() {
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="btn btn--search hidden sm:inline-flex"
+        className="btn btn--ghost btn--sm btn--pill btn--search hidden sm:inline-flex"
       >
         <FiSearch className="h-3.5 w-3.5" />
         Search
@@ -123,7 +123,7 @@ export function CommandPalette() {
         type="button"
         aria-label="Open search"
         onClick={() => setIsOpen(true)}
-        className="btn btn--icon sm:hidden"
+        className="btn btn--ghost btn--icon btn--sm btn--pill sm:hidden"
       >
         <FiSearch className="h-4 w-4" />
       </button>
